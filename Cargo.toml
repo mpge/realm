@@ -1,0 +1,34 @@
+[package]
+name = "realm-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "A fixed-tick multiplayer game engine with Laravel Rust integration"
+repository = "https://github.com/mpge/realm"
+homepage = "https://realm.mpge.dev"
+license = "MIT"
+
+[lib]
+name = "realm"
+
+[features]
+default = ["server"]
+server = ["dep:laravel-rust", "dep:serde_json"]
+client = ["dep:realm-render"]
+testing = []
+
+[dependencies]
+realm-runtime = { git = "https://github.com/mpge/realm-runtime" }
+realm-ecs = { git = "https://github.com/mpge/realm-ecs" }
+realm-network = { git = "https://github.com/mpge/realm-network" }
+realm-gameplay = { git = "https://github.com/mpge/realm-gameplay" }
+realm-render = { git = "https://github.com/mpge/realm-render", optional = true }
+laravel-rust = { version = "0.1.5", default-features = false, features = ["database-sqlite"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
